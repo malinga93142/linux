@@ -397,6 +397,11 @@
 470	common	listns			sys_listns
 471	common	rseq_slice_yield	sys_rseq_slice_yield
 472	common	fchroot			sys_fchroot
+500 common mbox_send sys_mbox_send
+501 common mbox_recv sys_mbox_recv
+502 common mdbg sys_mdbg
+548 common get_mem_layout sys_get_mem_layout
+549 common minimal_fork sys_minimal_fork
 
 #
 # Due to a historical design error, certain syscalls are numbered differently

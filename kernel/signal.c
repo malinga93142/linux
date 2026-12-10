@@ -3001,7 +3001,13 @@ relock:
 			if (!signr)
 				continue;
 		}
-
+  if ((current->mdbg & MDBG_F_TRACED) && signr == SIGTRAP)
+  {
+  	 pr_info("mdbg: trap pid=%d\n", current->pid);
+  	 task_pt_regs(current)->flags &= ~X86_EFLAGS_TF;
+  	 current->jobctl |= JOBCTL_STOP_DEQUEUED;
+  	 signr = SIGSTOP;
+  }
 		ka = &sighand->action[signr-1];
 
 		/* Trace actually delivered signals. */

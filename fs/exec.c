@@ -1834,6 +1834,12 @@ static int exec_binprm(struct linux_binprm *bprm)
 	audit_bprm(bprm);
 	trace_sched_process_exec(current, old_pid, bprm);
 	ptrace_event(PTRACE_EVENT_EXEC, old_vpid);
+
+	if (current->mdbg & MDBG_F_EXEC)
+	{
+		  current->mdbg &= ~MDBG_F_EXEC;
+		  send_sig(SIGSTOP, current, 0);
+	}
 	proc_exec_connector(current);
 	return 0;
 }
