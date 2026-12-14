@@ -94,6 +94,7 @@ SYSCALL_DEFINE1(mbox_recv, struct msg_box __user *, out)
   }
   if (copy_to_user(out, &ring[tail % SLOTS], sizeof (*out)))
   {
+    // release lock before returning.
     mutex_unlock(&lock);
     return -EFAULT;
   }
