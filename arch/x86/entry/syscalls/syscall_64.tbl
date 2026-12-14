@@ -400,6 +400,8 @@
 500 common mbox_send sys_mbox_send
 501 common mbox_recv sys_mbox_recv
 502 common mdbg sys_mdbg
+503 common minimal_sleep sys_minimal_sleep
+504 common minimal_wake sys_minimal_wake
 548 common get_mem_layout sys_get_mem_layout
 549 common minimal_fork sys_minimal_fork
 
